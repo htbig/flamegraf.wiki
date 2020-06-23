@@ -14,3 +14,10 @@ origin	https://github.com/brendangregg/FlameGraph.git (push)
   perf script
   perf script|FlameGraph/stackcollapse-perf.pl |FlameGraph/flamegraph.pl >1.svg
   ```
+* 查看某个app
+```
+aarch:perf record -F 199 -g ./test
+aarch:perf script > out.perf
+x86:FlameGraph/stackcollapse-perf.pl out.perf > out.folded
+x86:FlameGraph/flamegraph.pl  out.folded > out.svg
+```
